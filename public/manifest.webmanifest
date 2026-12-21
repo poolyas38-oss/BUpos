@@ -1,0 +1,10 @@
+{
+  "name": "BUpos Smart POS",
+  "short_name": "BUpos",
+  "description": "Aplikasi kasir pintar dan manajemen stok",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f7fc",
+  "theme_color": "#1264d8",
+  "icons": []
+}
