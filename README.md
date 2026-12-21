@@ -1,37 +1,41 @@
 # BUpos — Smart Point of Sale
 
-BUpos adalah aplikasi kasir dan manajemen stok dengan tampilan biru-ke-hijau, dirancang untuk penggunaan HP Android, tablet, dan desktop.
+BUpos adalah aplikasi kasir berbasis web/PWA dengan antarmuka biru-ke-hijau untuk HP Android, tablet, dan desktop.
 
-## Teknologi
-- React + TypeScript
-- Vite
-- Lucide Icons
-- PWA manifest
-- Penyimpanan lokal browser (MVP awal)
+## Fitur yang tersedia
+- Dashboard ringkasan omzet, transaksi, dan stok.
+- Produk dengan beberapa varian, harga modal, harga jual, dan stok per satuan eceran.
+- Konversi stok masuk dari jumlah kemasan ke satuan eceran berdasarkan isi per kemasan.
+- Stok masuk/keluar dengan riwayat dan catatan.
+- Kasir, keranjang, metode pembayaran tunai/transfer/QRIS manual, validasi uang tunai, dan kembalian.
+- Stok otomatis berkurang setelah transaksi diselesaikan.
+- Laporan omzet, unit terjual, dan estimasi laba kotor dengan harga modal tersimpan saat transaksi.
+- Pindai gambar melalui kamera atau unggah foto, lalu bandingkan dengan foto referensi varian.
+- Ekspor dan pemulihan backup JSON.
+- PWA dengan service worker untuk membuka aplikasi shell saat offline.
 
-## Fitur MVP saat ini
-- Dashboard ringkasan penjualan dan stok.
-- Manajemen produk dengan varian dan satuan eceran.
-- Stok masuk dan stok keluar per varian.
-- Kasir, keranjang, pembayaran, dan pengurangan stok otomatis.
-- Riwayat pergerakan stok dan transaksi.
-- Pemindai gambar berbasis kamera/unggah foto.
-- Backup data JSON.
+## Uji coba online
+Setelah workflow GitHub Pages berhasil, aplikasi tersedia di:
+https://poolyas38-oss.github.io/BUpos/
 
-## Menjalankan di komputer
-1. Instal Node.js versi 20 atau lebih baru.
-2. Clone repository.
-3. Jalankan `npm install`.
-4. Jalankan `npm run dev`.
-5. Buka alamat lokal yang ditampilkan Vite.
+## Menjalankan lokal
+Node.js 20 atau lebih baru:
+```bash
+npm install
+npm run dev
+```
 
 ## Build
-`npm run build`
+```bash
+npm run build
+```
 
-## Catatan penting
-Versi awal ini menyimpan data di localStorage browser pada perangkat yang digunakan. Data belum tersinkron antarperangkat dan belum memakai database server. Sebelum dipakai untuk operasional toko sungguhan, tahap berikutnya adalah integrasi Supabase, autentikasi, backup server, dan pengujian transaksi.
+## Batasan penting sebelum operasional sungguhan
+- Data saat ini disimpan di localStorage browser pada satu perangkat. Belum ada database online, sinkronisasi antarperangkat, akun kasir, atau kontrol akses.
+- Pemindaian gambar bukan pengenalan AI semantik. Versi ini menggunakan kemiripan histogram warna dari foto referensi dan hasilnya harus dikonfirmasi kasir; produk dengan warna/kemasan mirip dapat salah dikenali.
+- Pembayaran transfer dan QRIS hanya dicatat sebagai metode pembayaran; tidak ada verifikasi transaksi otomatis atau integrasi payment gateway.
+- Backup harus diunduh dan disimpan secara berkala. Menghapus data browser dapat menghilangkan data toko.
+- Uji coba transaksi dan pemulihan backup dengan data contoh terlebih dahulu. Jangan jadikan data demo sebagai catatan transaksi toko sungguhan.
 
-Pemindaian gambar saat ini memakai kemiripan histogram warna sederhana dari foto referensi varian, bukan pengenalan AI semantik. Hasil wajib dikonfirmasi kasir dan dapat keliru pada kemasan yang mirip. Fitur AI visual yang lebih akurat memerlukan model embedding gambar atau layanan vision yang sesuai.
-
-## Instalasi PWA
-Manifest PWA dasar sudah disediakan. Untuk pengalaman instalasi penuh, tambahkan service worker, ikon aplikasi, dan deployment HTTPS pada tahap berikutnya.
+## Teknologi
+React, TypeScript, Vite, Lucide React, localStorage, PWA.
