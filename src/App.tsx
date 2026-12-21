@@ -139,7 +139,7 @@ export default function App() {
 
   const nav=[["Dashboard",LayoutDashboard],["Produk",Package],["Stok Masuk",ArrowDownToLine],["Stok Keluar",ArrowUpFromLine],["Kasir",ShoppingCart],["Scan Gambar",ScanLine],["Laporan",BarChart3],["Pengaturan",Settings]] as const;
   const heading=page==="Dashboard"?"Ringkasan usaha":page==="Produk"?"Manajemen produk":page==="Stok Masuk"||page==="Stok Keluar"?"Pergerakan stok":page==="Kasir"?"Kasir / POS":page==="Scan Gambar"?"Pindai produk dengan gambar":page;
-  const openStock=(type:"Masuk"|"Keluar",p?:Product,v?:Variant)=>{setDirection(type);setSelected(p&&v?{productId:p.id,variantId:v.id}:null);setQty(1);setModal("stock");};
+  const openStock=(type:"Masuk"|"Keluar",p?:Product,v?:Variant)=>{setDirection(type);setStockAsPack(false);setSelected(p&&v?{productId:p.id,variantId:v.id}:null);setQty(1);setModal("stock");};
   const selectedProduct=selected?products.find(p=>p.id===selected.productId):undefined;
   const selectedVariant=selectedProduct?.variants.find(v=>v.id===selected?.variantId);
 
