@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 type Variant = { id: string; name: string; stock: number; price: number; cost: number; image?: string };
-type Product = { id: string; name: string; category: string; unit: string; variants: Variant[] };
+type Product = { id: string; name: string; category: string; unit: string; packSize?: number; variants: Variant[] };
 type CartItem = { productId: string; variantId: string; name: string; variant: string; qty: number; price: number; cost?: number };
 type Movement = { id: string; date: string; product: string; variant: string; type: "Masuk" | "Keluar" | "Penjualan"; qty: number; note: string };
 type Sale = { id: string; date: string; total: number; method: string; items: CartItem[] };
