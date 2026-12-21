@@ -113,10 +113,10 @@ export default function App() {
     setSales(old=>[sale,...old]);setCart([]);setModal(null);setCash("");flash("Transaksi "+sale.id+" berhasil disimpan.");
   };
 
-  const printReceipt=function printReceipt(sale) {
+  const printReceipt=function printReceipt(sale: Sale) {
   const popup = window.open("", "_blank", "width=420,height=720");
   if (!popup) { flash("Izinkan pop-up untuk mencetak struk."); return; }
-  const safe = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  const safe = (value: string) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&#39;");
   const rows = sale.items.map(item => "<tr><td>" + safe(item.name) + "<small>" + safe(item.variant) + " · " + item.qty + " x " + money(item.price) + "</small></td><td>" + money(item.qty * item.price) + "</td></tr>").join("");
   const html = '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Struk</title><style>body{font:13px Arial;width:300px;margin:20px auto;color:#172033}.center{text-align:center}.muted,small{color:#64748b;font-size:11px}hr{border:0;border-top:1px dashed #94a3b8;margin:12px 0}table{width:100%;border-collapse:collapse}td{padding:7px 0;vertical-align:top}td:last-child{text-align:right;white-space:nowrap}small{display:block;margin-top:3px}.total{font-size:17px;font-weight:bold}.footer{text-align:center;font-size:11px;margin-top:18px}</style></head><body><div class="center"><h2>BUpos</h2><div class="muted">Terima kasih telah berbelanja</div></div><hr><div class="muted">No. transaksi: ' + safe(sale.id) + '<br>Tanggal: ' + new Date(sale.date).toLocaleString("id-ID") + '<br>Pembayaran: ' + safe(sale.method) + '</div><hr><table>' + rows + '</table><hr><table><tr class="total"><td>TOTAL</td><td>' + money(sale.total) + '</td></tr></table><div class="footer">Simpan struk ini sebagai bukti transaksi.<br>Dicetak melalui BUpos</div><script>window.onload=()=>window.print()</script></body></html>';
   popup.document.write(html);
