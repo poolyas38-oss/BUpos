@@ -9,7 +9,7 @@ import {
 type Variant = { id: string; name: string; stock: number; price: number; cost: number; image?: string };
 type Product = { id: string; name: string; category: string; unit: string; packSize?: number; variants: Variant[] };
 type CartItem = { productId: string; variantId: string; name: string; variant: string; qty: number; price: number; cost?: number };
-type Movement = { id: string; date: string; product: string; variant: string; type: "Masuk" | "Keluar" | "Penjualan"; qty: number; note: string };
+type Movement = { id: string; date: string; product: string; variant: string; type: "Masuk" | "Keluar" | "Penjualan"; qty: number; unit?: string; note: string };
 type Sale = { id: string; date: string; total: number; method: string; items: CartItem[] };
 type StoreProfile = { name: string; address: string; phone: string; cashier: string };
 
@@ -77,15 +77,17 @@ export default function App() {
 
   const flash=(s:string)=>{setNotice(s);window.setTimeout(()=>setNotice(""),2800);};
   const addMovement=(p:Product,v:Variant,type:"Masuk"|"Keluar"|"Penjualan",amount:number,note:string)=>{
-    setMovements(old=>[{id:uid(),date:today(),product:p.name,variant:v.name,type,qty:amount,note},...old]);
+    setMovements(old=>[{id:uid(),date:today(),product:p.name,variant:v.name,type,qty:amount,unit:p.unit,note},...old]);
   };
   const changeStock=()=>{
     if(!selected || qty<1) return;
     const p=products.find(x=>x.id===selected.productId); const v=p?.variants.find(x=>x.id===selected.variantId);
     if(!p||!v) return;
-    if(direction==="Keluar" && v.stock<qty){flash("Stok tidak mencukupi.");return;}
-    setProducts(old=>old.map(x=>x.id!==p.id?x:{...x,variants:x.variants.map(y=>y.id!==v.id?y:{...y,stock:y.stock+(direction==="Masuk"?qty:-qty)})}));
-    addMovement(p,v,direction,qty,"Penyesuaian manual");
+    const amount=direction==="Masuk"&&stockAsPack?qty*(p.packSize||1):qty;
+    if(direction==="Keluar" && v.stock<amount){flash("Stok tidak mencukupi.");return;}
+    const note=(document.getElementById("stock-note") as HTMLInputElement|null)?.value.trim()||"Penyesuaian manual";
+    setProducts(old=>old.map(x=>x.id!==p.id?x:{...x,variants:x.variants.map(y=>y.id!==v.id?y:{...y,stock:y.stock+(direction==="Masuk"?amount:-amount)})}));
+    addMovement(p,v,direction,amount,note);
     setModal(null);setQty(1);flash("Stok berhasil diperbarui.");
   };
   const addVariant=()=>{
@@ -195,5 +197,5 @@ function Stat({icon,label,value,tone}:{icon:ReactNode;label:string;value:string;
 }
 function MovementList({movements}:{movements:Movement[]}){
   if(!movements.length)return <div className="empty compact"><Boxes/><b>Belum ada pergerakan stok</b><p>Aktivitas stok akan muncul di sini.</p></div>;
-  return <div className="movement-list">{movements.map(m=><div className="movement-row" key={m.id}><div className={"movement-icon "+(m.type==="Masuk"?"in":"out")}>{m.type==="Masuk"?<ArrowDownToLine size={17}/>:<ArrowUpFromLine size={17}/>}</div><div className="movement-info"><b>{m.product} · {m.variant}</b><small>{m.date} · {m.note}</small></div><div className={m.type==="Masuk"?"movement-qty positive":"movement-qty"}>{m.type==="Masuk"?"+":"−"}{m.qty} pcs</div></div>)}</div>;
+  return <div className="movement-list">{movements.map(m=><div className="movement-row" key={m.id}><div className={"movement-icon "+(m.type==="Masuk"?"in":"out")}>{m.type==="Masuk"?<ArrowDownToLine size={17}/>:<ArrowUpFromLine size={17}/>}</div><div className="movement-info"><b>{m.product} · {m.variant}</b><small>{m.date} · {m.note}</small></div><div className={m.type==="Masuk"?"movement-qty positive":"movement-qty"}>{m.type==="Masuk"?"+":"−"}{m.qty} {m.unit||"unit"}</div></div>)}</div>;
 }
